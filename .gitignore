@@ -1,0 +1,26 @@
+# Compiled class files & build artifacts
+target/
+*.class
+*.jar
+*.war
+*.ear
+logs/
+
+# Maven Wrapper & local settings
+!.mvn/wrapper/maven-wrapper.jar
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.properties
+
+# IDEs & OS
+.vscode/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+Thumbs.db
+desktop.ini
+
+# Environment & Docker secrets
+.env
+*.local
