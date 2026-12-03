@@ -1,4 +1,4 @@
-package main.java.com.banco.cuentas.domain.model;
+package com.banco.cuentas.domain.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

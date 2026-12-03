@@ -1,4 +1,4 @@
-package main.java.com.banco.cuentas;
+package com.banco.cuentas;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
