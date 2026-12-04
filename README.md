@@ -1,5 +1,7 @@
 # Plataforma Bancaria — Arquitectura de Microservicios (Java 21 + Spring Boot 3)
 
+**Autor**: Santiago Pila
+
 Solución backend basada en microservicios desacoplados para la gestión de **Clientes**, **Cuentas Bancarias**, **Movimientos Transaccionales** y **Reportes de Estado de Cuenta**, con comunicación asíncrona orientada a eventos, pruebas automatizadas y despliegue completo en contenedores Docker.
 
 ---
