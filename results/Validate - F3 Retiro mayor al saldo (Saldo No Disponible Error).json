@@ -1,0 +1,9 @@
+{
+  "type": "about:blank",
+  "title": "Saldo no disponible",
+  "status": 422,
+  "detail": "Saldo no disponible",
+  "instance": "/api/movimientos",
+  "timestamp": "2026-12-04T16:22:25.425735203-05:00",
+  "message": "Saldo no disponible"
+}

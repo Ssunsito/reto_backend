@@ -1,0 +1,12 @@
+{
+  "id": 10,
+  "numeroCuenta": "770011",
+  "tipoCuenta": "Ahorros",
+  "saldoInicial": 1000.0,
+  "saldoDisponible": 1000.0,
+  "estado": true,
+  "clienteId": "CLI-PM-01",
+  "clienteNombre": "Diego Andrade",
+  "createdAt": "2026-12-04T16:21:10.253528957-05:00",
+  "updatedAt": "2026-12-04T16:21:10.253528957-05:00"
+}

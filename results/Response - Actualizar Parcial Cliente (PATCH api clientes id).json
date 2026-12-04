@@ -1,0 +1,13 @@
+{
+  "id": 9,
+  "clienteId": "CLI-PM-01",
+  "nombre": "Diego Andrade",
+  "genero": "Masculino",
+  "edad": 29,
+  "identificacion": "1710033445",
+  "direccion": "Av. República N34-10",
+  "telefono": "0990001122",
+  "estado": true,
+  "createdAt": "2026-12-04T21:18:48.017584Z",
+  "updatedAt": "2026-12-04T21:18:48.017584Z"
+}

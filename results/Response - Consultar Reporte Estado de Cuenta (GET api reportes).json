@@ -1,0 +1,12 @@
+[
+  {
+    "Fecha": "4/12/2026",
+    "Cliente": "Diego Andrade",
+    "Numero Cuenta": "770011",
+    "Tipo": "Ahorros",
+    "Saldo Inicial": 1000.0,
+    "Estado": true,
+    "Movimiento": 250.0,
+    "Saldo Disponible": 1250.0
+  }
+]

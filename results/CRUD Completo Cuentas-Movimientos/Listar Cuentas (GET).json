@@ -1,0 +1,62 @@
+[
+  {
+    "id": 6,
+    "numeroCuenta": "585545",
+    "tipoCuenta": "Corriente",
+    "saldoInicial": 1000.0,
+    "saldoDisponible": 1000.0,
+    "estado": true,
+    "clienteId": "CLI-001",
+    "clienteNombre": "Jose Lema",
+    "createdAt": "2026-12-03T22:31:04.210975Z",
+    "updatedAt": "2026-12-03T22:31:04.210975Z"
+  },
+  {
+    "id": 1,
+    "numeroCuenta": "478758",
+    "tipoCuenta": "Ahorro",
+    "saldoInicial": 2000.0,
+    "saldoDisponible": 1425.0,
+    "estado": true,
+    "clienteId": "CLI-001",
+    "clienteNombre": "Jose Lema",
+    "createdAt": "2026-12-03T19:44:27.82438Z",
+    "updatedAt": "2026-12-03T22:31:35.797466Z"
+  },
+  {
+    "id": 2,
+    "numeroCuenta": "225487",
+    "tipoCuenta": "Corriente",
+    "saldoInicial": 100.0,
+    "saldoDisponible": 700.0,
+    "estado": true,
+    "clienteId": "CLI-002",
+    "clienteNombre": "Marianela Montalvo",
+    "createdAt": "2026-12-03T19:44:27.82438Z",
+    "updatedAt": "2026-12-03T22:31:35.84983Z"
+  },
+  {
+    "id": 3,
+    "numeroCuenta": "495878",
+    "tipoCuenta": "Ahorros",
+    "saldoInicial": 0.0,
+    "saldoDisponible": 150.0,
+    "estado": true,
+    "clienteId": "CLI-003",
+    "clienteNombre": "Juan Osorio",
+    "createdAt": "2026-12-03T19:44:27.82438Z",
+    "updatedAt": "2026-12-03T22:31:35.905609Z"
+  },
+  {
+    "id": 4,
+    "numeroCuenta": "496825",
+    "tipoCuenta": "Ahorros",
+    "saldoInicial": 540.0,
+    "saldoDisponible": 0.0,
+    "estado": true,
+    "clienteId": "CLI-002",
+    "clienteNombre": "Marianela Montalvo",
+    "createdAt": "2026-12-03T19:44:27.82438Z",
+    "updatedAt": "2026-12-03T22:31:35.972977Z"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "id": 1,
+  "clienteId": "CLI-001",
+  "nombre": "Jose Lema",
+  "genero": "Masculino",
+  "edad": 32,
+  "identificacion": "1710010011",
+  "direccion": "Otavalo sn y principal",
+  "telefono": "098254785",
+  "estado": true,
+  "createdAt": "2026-12-03T19:44:27.490084Z",
+  "updatedAt": "2026-12-04T17:17:37.162739Z"
+}

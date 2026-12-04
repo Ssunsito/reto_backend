@@ -1,0 +1,54 @@
+[
+  {
+    "id": 1,
+    "clienteId": "CLI-001",
+    "nombre": "Jose Lema",
+    "genero": "Masculino",
+    "edad": 32,
+    "identificacion": "1710010011",
+    "direccion": "Otavalo sn y principal",
+    "telefono": "098254785",
+    "estado": true,
+    "createdAt": "2026-12-03T19:44:27.490084Z",
+    "updatedAt": "2026-12-04T17:17:37.162739Z"
+  },
+  {
+    "id": 2,
+    "clienteId": "CLI-002",
+    "nombre": "Marianela Montalvo",
+    "genero": "Femenino",
+    "edad": 29,
+    "identificacion": "1710010022",
+    "direccion": "Amazonas y NNUU",
+    "telefono": "097548965",
+    "estado": true,
+    "createdAt": "2026-12-03T19:44:27.490084Z",
+    "updatedAt": "2026-12-03T19:44:27.490084Z"
+  },
+  {
+    "id": 3,
+    "clienteId": "CLI-003",
+    "nombre": "Juan Osorio",
+    "genero": "Masculino",
+    "edad": 35,
+    "identificacion": "1710010033",
+    "direccion": "13 junio y Equinoccial",
+    "telefono": "098874587",
+    "estado": true,
+    "createdAt": "2026-12-03T19:44:27.490084Z",
+    "updatedAt": "2026-12-03T19:44:27.490084Z"
+  },
+  {
+    "id": 9,
+    "clienteId": "CLI-PM-01",
+    "nombre": "Diego Andrade",
+    "genero": "Masculino",
+    "edad": 29,
+    "identificacion": "1710033445",
+    "direccion": "Av. República N34-10",
+    "telefono": "0990001122",
+    "estado": true,
+    "createdAt": "2026-12-04T21:18:48.017584Z",
+    "updatedAt": "2026-12-04T21:20:12.71336Z"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "Fecha": "3/12/2026",
+    "Cliente": "Marianela Montalvo",
+    "Numero Cuenta": "496825",
+    "Tipo": "Ahorros",
+    "Saldo Inicial": 540.0,
+    "Estado": true,
+    "Movimiento": -540.0,
+    "Saldo Disponible": 0.0
+  },
+  {
+    "Fecha": "3/12/2026",
+    "Cliente": "Marianela Montalvo",
+    "Numero Cuenta": "225487",
+    "Tipo": "Corriente",
+    "Saldo Inicial": 100.0,
+    "Estado": true,
+    "Movimiento": 600.0,
+    "Saldo Disponible": 700.0
+  }
+]

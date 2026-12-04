@@ -1,0 +1,12 @@
+{
+  "id": 1,
+  "numeroCuenta": "478758",
+  "tipoCuenta": "Ahorro",
+  "saldoInicial": 2000.0,
+  "saldoDisponible": 1425.0,
+  "estado": true,
+  "clienteId": "CLI-001",
+  "clienteNombre": "Jose Lema",
+  "createdAt": "2026-12-03T19:44:27.82438Z",
+  "updatedAt": "2026-12-03T22:31:35.797466Z"
+}
