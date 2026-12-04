@@ -42,7 +42,8 @@ class CuentaMovimientoIntegrationTest {
 
     @Container
     @ServiceConnection
-    static RabbitMQContainer rabbitmq = new RabbitMQContainer("rabbitmq:3.13-management-alpine");
+    static RabbitMQContainer rabbitmq = new RabbitMQContainer("rabbitmq:3.13-management-alpine")
+            .withStartupTimeout(Duration.ofMinutes(2));
 
     @Autowired
     private RabbitTemplate rabbitTemplate;
