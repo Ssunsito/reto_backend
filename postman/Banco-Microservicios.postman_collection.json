@@ -1,0 +1,240 @@
+{
+  "info": {
+    "name": "Banco Microservicios - Suite Visual & Pruebas",
+    "_postman_id": "a1b2c3d4-1111-4444-8888-202600000001",
+    "description": "Colección con validaciones automáticas (pm.test) para ms-clientes y ms-cuentas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "clientesUrl", "value": "http://localhost:8081", "type": "string" },
+    { "key": "cuentasUrl", "value": "http://localhost:8082", "type": "string" },
+    { "key": "testClienteId", "value": "CLI-PM-01", "type": "string" },
+    { "key": "testNumeroCuenta", "value": "770011", "type": "string" },
+    { "key": "testMovimientoId", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "01 - Flujo E2E Automatizado (Runner)",
+      "item": [
+        {
+          "name": "1. Crear Cliente (ms-clientes)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status HTTP 201 Created', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.test('No expone contraseña en respuesta', () => pm.expect(body.contrasena).to.be.undefined);",
+                  "pm.test('clienteId coincide', () => pm.expect(body.clienteId).to.eql(pm.collectionVariables.get('testClienteId')));",
+                  "// Espera breve de 1s para propagación asíncrona vía RabbitMQ",
+                  "setTimeout(() => {}, 1000);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clienteId\": \"{{testClienteId}}\",\n  \"nombre\": \"Diego Andrade\",\n  \"genero\": \"Masculino\",\n  \"edad\": 29,\n  \"identificacion\": \"1710033445\",\n  \"direccion\": \"Av. República N34-10\",\n  \"telefono\": \"0995554433\",\n  \"contrasena\": \"ClavePostman1\",\n  \"estado\": true\n}"
+            },
+            "url": { "raw": "{{clientesUrl}}/api/clientes", "host": ["{{clientesUrl}}"], "path": ["api", "clientes"] }
+          }
+        },
+        {
+          "name": "2. Crear Cuenta para Cliente Sincronizado (ms-cuentas)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status HTTP 201 Created', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.test('Cliente replicado correctamente desde RabbitMQ', () => pm.expect(body.clienteNombre).to.eql('Diego Andrade'));",
+                  "pm.test('Saldo disponible igual a saldo inicial (1000)', () => pm.expect(body.saldoDisponible).to.eql(1000));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCuenta\": \"{{testNumeroCuenta}}\",\n  \"tipoCuenta\": \"Ahorros\",\n  \"saldoInicial\": 1000.00,\n  \"estado\": true,\n  \"clienteId\": \"{{testClienteId}}\"\n}"
+            },
+            "url": { "raw": "{{cuentasUrl}}/api/cuentas", "host": ["{{cuentasUrl}}"], "path": ["api", "cuentas"] }
+          }
+        },
+        {
+          "name": "3. Registrar Depósito (+250)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status HTTP 201 Created', () => pm.response.to.have.status(201));",
+                  "const body = pm.response.json();",
+                  "pm.collectionVariables.set('testMovimientoId', body.id);",
+                  "pm.test('Saldo actualizado a 1250', () => pm.expect(body.saldo).to.eql(1250));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCuenta\": \"{{testNumeroCuenta}}\",\n  \"tipoMovimiento\": \"Deposito\",\n  \"valor\": 250.00\n}"
+            },
+            "url": { "raw": "{{cuentasUrl}}/api/movimientos", "host": ["{{cuentasUrl}}"], "path": ["api", "movimientos"] }
+          }
+        },
+        {
+          "name": "4. Validar F3: Retiro mayor al saldo -> 'Saldo no disponible'",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status HTTP 422 Unprocessable Entity', () => pm.response.to.have.status(422));",
+                  "const body = pm.response.json();",
+                  "pm.test('Mensaje exacto Saldo no disponible', () => pm.expect(body.message).to.eql('Saldo no disponible'));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numeroCuenta\": \"{{testNumeroCuenta}}\",\n  \"tipoMovimiento\": \"Retiro\",\n  \"valor\": 5000.00\n}"
+            },
+            "url": { "raw": "{{cuentasUrl}}/api/movimientos", "host": ["{{cuentasUrl}}"], "path": ["api", "movimientos"] }
+          }
+        },
+        {
+          "name": "5. Consultar Reporte Estado de Cuenta",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const today = new Date().toISOString().split('T')[0];",
+                  "pm.variables.set('rangoHoy', today + ',' + today);"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status HTTP 200 OK', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Retorna al menos 1 movimiento en formato oficial', () => {",
+                  "    pm.expect(body).to.be.an('array').that.is.not.empty;",
+                  "    pm.expect(body[0]['Cliente']).to.eql('Diego Andrade');",
+                  "    pm.expect(body[0]['Saldo Disponible']).to.eql(1250);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{cuentasUrl}}/api/reportes?fecha={{rangoHoy}}&clienteId={{testClienteId}}",
+              "host": ["{{cuentasUrl}}"],
+              "path": ["api", "reportes"],
+              "query": [
+                { "key": "fecha", "value": "{{rangoHoy}}" },
+                { "key": "clienteId", "value": "{{testClienteId}}" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "6. Limpieza: Eliminar Movimiento de prueba",
+          "event": [
+            { "listen": "test", "script": { "exec": ["pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"], "type": "text/javascript" } }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{cuentasUrl}}/api/movimientos/{{testMovimientoId}}", "host": ["{{cuentasUrl}}"], "path": ["api", "movimientos", "{{testMovimientoId}}"] }
+          }
+        },
+        {
+          "name": "7. Limpieza: Eliminar Cuenta de prueba",
+          "event": [
+            { "listen": "test", "script": { "exec": ["pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"], "type": "text/javascript" } }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{cuentasUrl}}/api/cuentas/{{testNumeroCuenta}}", "host": ["{{cuentasUrl}}"], "path": ["api", "cuentas", "{{testNumeroCuenta}}"] }
+          }
+        },
+        {
+          "name": "8. Limpieza: Eliminar Cliente de prueba",
+          "event": [
+            { "listen": "test", "script": { "exec": ["pm.test('Status 204 No Content', () => pm.response.to.have.status(204));"], "type": "text/javascript" } }
+          ],
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{clientesUrl}}/api/clientes/{{testClienteId}}", "host": ["{{clientesUrl}}"], "path": ["api", "clientes", "{{testClienteId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Exploración Manual CRUD",
+      "item": [
+        {
+          "name": "Listar Clientes",
+          "request": { "method": "GET", "url": { "raw": "{{clientesUrl}}/api/clientes", "host": ["{{clientesUrl}}"], "path": ["api", "clientes"] } }
+        },
+        {
+          "name": "Actualizar Cliente (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"direccion\": \"Otavalo sn y principal, Edificio Norte\"\n}" },
+            "url": { "raw": "{{clientesUrl}}/api/clientes/CLI-001", "host": ["{{clientesUrl}}"], "path": ["api", "clientes", "CLI-001"] }
+          }
+        },
+        {
+          "name": "Listar Cuentas",
+          "request": { "method": "GET", "url": { "raw": "{{cuentasUrl}}/api/cuentas", "host": ["{{cuentasUrl}}"], "path": ["api", "cuentas"] } }
+        },
+        {
+          "name": "Listar Movimientos",
+          "request": { "method": "GET", "url": { "raw": "{{cuentasUrl}}/api/movimientos", "host": ["{{cuentasUrl}}"], "path": ["api", "movimientos"] } }
+        },
+        {
+          "name": "Reporte Marianela Montalvo (CLI-002)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{cuentasUrl}}/api/reportes?fecha=2026-01-01,2026-12-31&clienteId=CLI-002",
+              "host": ["{{cuentasUrl}}"],
+              "path": ["api", "reportes"],
+              "query": [
+                { "key": "fecha", "value": "2026-01-01,2026-12-31" },
+                { "key": "clienteId", "value": "CLI-002" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
